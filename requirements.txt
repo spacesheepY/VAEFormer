@@ -1,0 +1,7 @@
+# Select the CPU or CUDA PyTorch build for your platform before installing.
+torch>=2.8
+monai==1.6.0
+numpy>=1.24,<3
+einops>=0.8,<1
+tqdm>=4.66,<5
+tensorboard>=2.15,<3
