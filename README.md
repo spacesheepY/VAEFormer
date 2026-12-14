@@ -1,8 +1,7 @@
 # VAEFormer: Real-Time Volumetric Mapping via Orthogonal kV Projections for Image-guided Adaptive Treatment
 
-Jiabing Xiang, Yuhang Yang, Nan Li, Jiashu Dong, Yanxin Wang, Fugen Zhou, Baolei Li, Baohua Sun, and Wei Zhao
-
-Jiabing Xiang and Yuhang Yang contributed equally.
+Jiabing Xiang*, Yuhang Yang*, Nan Li, Jiashu Dong, Yanxin Wang, Fugen Zhou, Baolei Li, Baohua Sun, and Wei Zhao
+(Jiabing Xiang and Yuhang Yang contributed equally).
 
 ## Project Overview
 
@@ -27,29 +26,21 @@ Set `--data-root` to the dataset root containing `CT/` and `proj/`. The loader r
 LIDC-IDRI/
 ├── train.txt
 ├── CT/
-│   ├── input/       # 64 x 64 x 64 CT
-│   └── target/      # 128 x 128 x 128 CT
+│   ├── input/       # Low resolution CT
+│   └── target/      # High resolution CT
 └── proj/
-    ├── input/       # 2 x 64 x 64 projections
-    └── target/      # 2 x 128 x 128 projections
+    ├── input/       # Low resolution projections
+    └── target/      # High resolution projections
 
 Knee/
 ├── train.txt
 ├── CT/
-│   ├── input/       # 64 x 64 x 64 CT
-│   └── target/      # 128 x 128 x 128 CT
+│   ├── input/       # Low resolution CT
+│   └── target/      # High resolution CT
 └── proj/
-    ├── input/       # 2 x 64 x 64 projections
-    └── target/      # 2 x 128 x 128 projections
+    ├── input/       # Low resolution projections
+    └── target/      # High resolution projections
 ```
-
-### Array format
-
-- Save the four arrays for each case with the same `.npy` filename. List one exact filename per line in `train.txt`, including the `.npy` extension, and omit blank lines.
-- Save CT arrays as float32 in `[z, y, x]` order. Clip to the dataset's HU interval and scale the CT values to [0, 1]. Use [−1024, 2000] HU for LIDC and [−1000, 2000] HU for BONE.
-- Save projections as float32 in `[view, height, width]` order. LIDC uses AP then LR and stores the noisy line integrals directly. BONE uses FRT/AP then LAT/LR and stores the preprocessed detector values after applying `projection / 3000` once. Both resolutions should follow the corresponding dataset geometry in `configs/`.
-
-Legacy directory layouts are supported. For legacy BONE data, the default split file is `apast/train.txt`.
 
 ## Requirements
 
